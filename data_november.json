@@ -64543,6 +64543,107 @@
           "amount": 500
         }
       ]
+    },
+    {
+      "id": "e287c1db-45c3-4804-bd95-e39e56cc4f6b",
+      "label": "Operations & Staff",
+      "items": [
+        {
+          "id": "f17754f7-8207-40e9-bcea-7ca2667ebe39",
+          "name": "Taimour (COO/Backend/Dev)",
+          "amount": 3500
+        },
+        {
+          "id": "8310255c-0520-4f25-9bc9-d41c0d8d6c64",
+          "name": "Brandy (Credit Repair)",
+          "amount": 1000
+        },
+        {
+          "id": "1cd69691-b4fa-47b0-bf38-98eca344c4c5",
+          "name": "Ahmed (SEO+Google Ads)",
+          "amount": 700
+        },
+        {
+          "id": "7e483f7d-826b-45be-b71f-25560e85f37f",
+          "name": "Pamela (Tracking)",
+          "amount": 800
+        },
+        {
+          "id": "88cef847-6844-4d63-82d5-65f231dd467d",
+          "name": "Mark Joshua (Tracking)",
+          "amount": 600
+        },
+        {
+          "id": "24b5244d-ce97-4651-b367-bcbe8639065e",
+          "name": "Pedro (Dev)",
+          "amount": 2000
+        },
+        {
+          "id": "38205443-0e8f-4c75-91cc-908ac2839a80",
+          "name": "High Ticket Sales Academy",
+          "amount": 2000
+        },
+        {
+          "id": "a2162066-83f0-488f-90b4-77ddfb147cb1",
+          "name": "Tori",
+          "amount": 4000
+        },
+        {
+          "id": "e0b67d5c-0621-4212-9b57-1cb043b722de",
+          "name": "Michael (Coach)",
+          "amount": 2000
+        },
+        {
+          "id": "ff540543-7000-4d14-981a-4014b48987cd",
+          "name": "Alice (Coach)",
+          "amount": 2000
+        },
+        {
+          "id": "fd889027-9656-4149-925f-0b556383e6b4",
+          "name": "Chloe (Coach)",
+          "amount": 2000
+        },
+        {
+          "id": "6ff37614-68e7-4d11-a373-465a31a9c940",
+          "name": "UI Creator/Editor",
+          "amount": 2250
+        },
+        {
+          "id": "32f90bc2-ece5-4762-8520-e300781e8304",
+          "name": "Usama Ghwagi (Dev)",
+          "amount": 2000
+        },
+        {
+          "id": "7b4bad39-8510-41c7-a482-9a1e534a1453",
+          "name": "Max Rathbun",
+          "amount": 6500
+        },
+        {
+          "id": "b8440ce6-f98e-45df-8230-658a11787224",
+          "name": "Video Editor",
+          "amount": 1975
+        },
+        {
+          "id": "bf9dcba7-f801-4ddc-ab3b-d417d784dcda",
+          "name": "Ammad (Dev)",
+          "amount": 1500
+        },
+        {
+          "id": "28807b56-5f36-4c0f-893e-f79339c8b1d6",
+          "name": "Jakson Koerner (Dev)",
+          "amount": 3750
+        },
+        {
+          "id": "78557d45-f1c0-46f0-bca8-e65ad2e61eed",
+          "name": "Jacson Heybl (Dev)",
+          "amount": 2000
+        },
+        {
+          "id": "b4777f68-d8e8-43fc-8bea-a9227e140458",
+          "name": "James Lee (Dev)",
+          "amount": 5625
+        }
+      ]
     }
   ],
   "bonuses": {
