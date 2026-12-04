@@ -64653,6 +64653,16 @@
           "id": "6966d8de-8d46-43ca-a191-1f80f1ae718d",
           "name": "Enzo (Shoutouts)",
           "amount": 10000
+        },
+        {
+          "id": "ccecaa96-beda-40bf-846f-78a322d2a0a4",
+          "name": "Facebook Ad Spend",
+          "amount": 5000
+        },
+        {
+          "id": "a2940f96-1a57-4d49-8ebf-e07ae671f9fd",
+          "name": "Scott Kelly (Webinar & Ads)",
+          "amount": 3000
         }
       ]
     },
