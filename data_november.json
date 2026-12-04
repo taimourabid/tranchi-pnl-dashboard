@@ -65024,6 +65024,17 @@
           "amount": 1.56
         }
       ]
+    },
+    {
+      "id": "dee92863-17bb-4d4d-b290-b4e7108da154",
+      "label": "Refunds & Disputes",
+      "items": [
+        {
+          "id": "38dafa0b-6f1b-466d-b807-6c56fb80496b",
+          "name": "Total Refunds & Disputes",
+          "amount": 87338
+        }
+      ]
     }
   ],
   "bonuses": {
