@@ -64653,6 +64653,66 @@
           "id": "6966d8de-8d46-43ca-a191-1f80f1ae718d",
           "name": "Enzo (Shoutouts)",
           "amount": 10000
+        },
+        {
+          "id": "0d9dc5bc-c43a-48ba-94a5-0a4dfa24c995",
+          "name": "UGC — Max",
+          "amount": 25223.72
+        },
+        {
+          "id": "cddc5177-91aa-41b2-abec-40252b057056",
+          "name": "UGC — Nephy",
+          "amount": 14668.08
+        },
+        {
+          "id": "2edc2dcb-ed94-49e0-96f5-488c14c4b9b2",
+          "name": "UGC — Madison",
+          "amount": 11902.49
+        },
+        {
+          "id": "676cabd7-fcde-427b-940d-2347b609a95b",
+          "name": "UGC — Sara",
+          "amount": 4875.08
+        },
+        {
+          "id": "4cd158b1-10c5-4652-b1e8-3e978ea6bbb2",
+          "name": "UGC — Kristen",
+          "amount": 2295.3
+        },
+        {
+          "id": "55750581-24eb-4ad3-9662-c209779292f9",
+          "name": "UGC — Keeshia",
+          "amount": 2235.89
+        },
+        {
+          "id": "87c56b99-9c3d-4157-a90f-a73e51a8c227",
+          "name": "UGC — Stacy",
+          "amount": 1993.23
+        },
+        {
+          "id": "36342e20-8b72-4a2d-921a-d3d23a6bd319",
+          "name": "UGC — Gabi",
+          "amount": 826.09
+        },
+        {
+          "id": "7e33995a-e445-45da-96e6-15f53a6b9489",
+          "name": "UGC — Elle",
+          "amount": 784.93
+        },
+        {
+          "id": "75e644bf-9f67-4f0b-804e-d0c4f1621701",
+          "name": "UGC — Alexandra Tamez",
+          "amount": 423.63
+        },
+        {
+          "id": "52d3aa17-5c66-4b1b-a31f-a3a6da1cd3e1",
+          "name": "UGC — Alexa",
+          "amount": 99.72
+        },
+        {
+          "id": "54f1af19-47c4-4023-8cae-e0823fa7032a",
+          "name": "UGC — Deandra",
+          "amount": 1846.41
         }
       ]
     },
