@@ -64673,6 +64673,11 @@
           "id": "1656ed4b-fab6-44cf-8948-6d6cd3c4afce",
           "name": "Tom (Organic Content)",
           "amount": 6000
+        },
+        {
+          "id": "10fd0ed2-6d5a-4f67-a657-320a4a9f6ac5",
+          "name": "Google Ads",
+          "amount": 108
         }
       ]
     },
