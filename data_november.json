@@ -64813,6 +64813,187 @@
           "amount": 540
         }
       ]
+    },
+    {
+      "id": "6fa4eb0b-e46b-4f60-abe4-869b9c50332b",
+      "label": "Software & Tools",
+      "items": [
+        {
+          "id": "53e96b08-d72c-4a14-8658-f7dc38a1de3d",
+          "name": "HighLevel",
+          "amount": 1807
+        },
+        {
+          "id": "09f4ff26-7530-481e-aa14-73154a261e2d",
+          "name": "Dialer.io",
+          "amount": 1050
+        },
+        {
+          "id": "c6a0a5a5-01b9-475e-bf86-65bcc3b5fd67",
+          "name": "OpenAI",
+          "amount": 777.98
+        },
+        {
+          "id": "0aa5f9c8-92ef-4dae-bb33-e5ddd047ce6f",
+          "name": "Zoom",
+          "amount": 702.65
+        },
+        {
+          "id": "4fac796e-68e2-4d36-aa74-a39afab30a70",
+          "name": "Typeform",
+          "amount": 654
+        },
+        {
+          "id": "25f1dab1-00b9-42bb-8033-43990dace1af",
+          "name": "Slack",
+          "amount": 613.06
+        },
+        {
+          "id": "a2a34a8a-8f73-4eca-bcdf-930fc7aca780",
+          "name": "Google",
+          "amount": 611.9
+        },
+        {
+          "id": "2cac5a91-b095-4e8a-b90f-dd35de70375d",
+          "name": "Manus AI",
+          "amount": 480
+        },
+        {
+          "id": "b484eac8-e0d5-4771-bb3b-92382bf281a5",
+          "name": "Viktor",
+          "amount": 400
+        },
+        {
+          "id": "e7aa86b6-20ed-4268-915f-fbd736328bbf",
+          "name": "GoDaddy",
+          "amount": 346
+        },
+        {
+          "id": "9dd7f7eb-9fbd-4de4-808b-0c4cb30ac4c0",
+          "name": "Anthropic",
+          "amount": 312.48
+        },
+        {
+          "id": "b724c5be-36e4-4f05-82ee-25c660702841",
+          "name": "DocuSign",
+          "amount": 186.58
+        },
+        {
+          "id": "8631bb7e-ca69-4f36-a04f-7bc7467fb1e9",
+          "name": "Calendly",
+          "amount": 153.65
+        },
+        {
+          "id": "c43c8113-59a4-4c10-b50f-8389eeccd9ef",
+          "name": "Indeed",
+          "amount": 144.09
+        },
+        {
+          "id": "0894d68f-ca7b-47d2-b86a-263266d39925",
+          "name": "Webflow",
+          "amount": 136.09
+        },
+        {
+          "id": "457ad6bf-c9b8-4d94-9309-c29b14635798",
+          "name": "Render",
+          "amount": 135.49
+        },
+        {
+          "id": "218dddec-bc72-4d27-86c0-38730bfa5592",
+          "name": "Manychat",
+          "amount": 125
+        },
+        {
+          "id": "7327880b-22d0-4b38-8f3f-92b1e026ea6a",
+          "name": "WebinarJam",
+          "amount": 103.95
+        },
+        {
+          "id": "1b86b048-dcd8-49ca-a538-bdb7e3bca080",
+          "name": "Maps.com",
+          "amount": 99
+        },
+        {
+          "id": "00e030bc-c085-42db-86c9-da313b0f566f",
+          "name": "Smartlead",
+          "amount": 94
+        },
+        {
+          "id": "89b061bd-6ae8-417d-b0be-54b35551e77a",
+          "name": "Merchant Fees",
+          "amount": 92
+        },
+        {
+          "id": "0afac1bb-1935-4191-ac6a-501dd6e83eb9",
+          "name": "AWS",
+          "amount": 89.59
+        },
+        {
+          "id": "5ac1d9d5-4948-46f5-ab18-db6c9d90353f",
+          "name": "Twilio",
+          "amount": 80.18
+        },
+        {
+          "id": "4f77b4d4-d530-4376-85e6-34027acaaa2a",
+          "name": "OnlineJobs.ph",
+          "amount": 69
+        },
+        {
+          "id": "2307f8e4-827d-4b64-bb3f-7fca8d0eb653",
+          "name": "QuickBooks Gateway",
+          "amount": 38
+        },
+        {
+          "id": "1f6bbff4-d24e-4b08-86db-551ecf3dac5a",
+          "name": "SMTP",
+          "amount": 36.75
+        },
+        {
+          "id": "b2576a05-5b8a-4670-a5a4-23bc48adeb03",
+          "name": "Addevent",
+          "amount": 36
+        },
+        {
+          "id": "9e205b20-d598-48d3-9939-657fd014ed73",
+          "name": "Amazon",
+          "amount": 31.02
+        },
+        {
+          "id": "acc65e09-8cc3-46fa-9295-ebb7b8652577",
+          "name": "Make.com",
+          "amount": 19.76
+        },
+        {
+          "id": "a9f0b611-baf9-4f3e-b899-4f75d4d95a82",
+          "name": "Canva",
+          "amount": 15.23
+        },
+        {
+          "id": "76c24837-43cb-43b1-aeee-eae9af27b954",
+          "name": "Whop AI",
+          "amount": 11.23
+        },
+        {
+          "id": "725360a0-17cf-423d-a275-13ad0fa8414a",
+          "name": "ActiveCampaign",
+          "amount": 10
+        },
+        {
+          "id": "a78218e7-85b8-42cf-901d-6cb4166cb891",
+          "name": "ElevenLabs",
+          "amount": 6.59
+        },
+        {
+          "id": "046546fb-e4b6-4a8c-afeb-b951ee0c93ff",
+          "name": "Cloudflare",
+          "amount": 5
+        },
+        {
+          "id": "fc46df89-8e78-427a-9567-a3189491499d",
+          "name": "GitHub",
+          "amount": 1.56
+        }
+      ]
     }
   ],
   "bonuses": {
