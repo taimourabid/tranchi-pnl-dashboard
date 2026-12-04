@@ -64502,5 +64502,42 @@
       "no_fee": true
     }
   ],
-  "expenses": []
+  "expenses": [
+    {
+      "id": "f0582222-50b5-4ff2-847b-58bbe9d44d40",
+      "label": "Closer Bonuses",
+      "items": [
+        {
+          "id": "2333003b-83dd-466b-a5a6-f92aad12649a",
+          "name": "Amir",
+          "amount": 5500
+        },
+        {
+          "id": "34f534c8-56e1-47c2-b92e-1211ec503a2e",
+          "name": "Taha",
+          "amount": 2657
+        },
+        {
+          "id": "8468da81-10ba-41d2-bd08-15e5d33d2747",
+          "name": "Alexandra",
+          "amount": 500
+        },
+        {
+          "id": "652f1d09-1687-4233-b697-9146a4b21d9a",
+          "name": "Harry",
+          "amount": 500
+        },
+        {
+          "id": "71318143-67da-4ccb-a2d4-460c960c9306",
+          "name": "Ryan",
+          "amount": 1567.12
+        },
+        {
+          "id": "612f5cab-419c-47fc-9bc8-8d5574fd22e2",
+          "name": "Lee",
+          "amount": 1314.4
+        }
+      ]
+    }
+  ]
 }
