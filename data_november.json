@@ -64899,6 +64899,11 @@
           "amount": 346
         },
         {
+          "id": "42e3b5c3-4496-4bfc-8a3b-4a31d887e72a",
+          "name": "QuickBooks Gateway",
+          "amount": 343
+        },
+        {
           "id": "681ee807-9f0e-4dc0-9a05-3a80f30c719f",
           "name": "Anthropic",
           "amount": 312.48
@@ -64972,11 +64977,6 @@
           "id": "e6421c1f-b7d2-42b3-9f71-c89f68cb26fa",
           "name": "Publix",
           "amount": 38.08
-        },
-        {
-          "id": "42e3b5c3-4496-4bfc-8a3b-4a31d887e72a",
-          "name": "QuickBooks Gateway",
-          "amount": 38
         },
         {
           "id": "2c29cf08-f177-4c6a-b280-9ccd6e71d88f",
