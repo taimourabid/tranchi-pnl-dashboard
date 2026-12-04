@@ -106,7 +106,20 @@
     .bsub:hover { background:var(--accentlt); }
     .tog-wrap{display:flex;align-items:center;gap:8px;}.tog-lbl{font-size:11px;font-weight:700;letter-spacing:.8px;text-transform:uppercase;color:var(--muted);}.tog{width:42px;height:24px;background:var(--surface2);border:1px solid var(--border);border-radius:12px;cursor:pointer;position:relative;transition:background .2s,border-color .2s;padding:0;flex-shrink:0;}.tog.on{background:rgba(196,149,53,.25);border-color:var(--accent);}.tog-k{position:absolute;top:4px;left:4px;width:14px;height:14px;border-radius:50%;background:var(--muted);transition:all .2s;pointer-events:none;}.tog.on .tog-k{left:22px;background:var(--accentlt);}
     .nav-bar{display:flex;gap:6px;}.nbtn{background:var(--surface2);border:1px solid var(--border);border-radius:6px;padding:5px 12px;font-size:11px;font-weight:700;letter-spacing:.8px;text-transform:uppercase;color:var(--muted);text-decoration:none;transition:all .15s;}.nbtn:hover{border-color:var(--accent);color:var(--accentlt);}
-    @media(max-width:960px){.g21,.g11,.g3{grid-template-columns:1fr;}.container{padding:16px;}}
+    .prod-filters{display:flex;align-items:center;gap:5px;border-left:1px solid var(--border);padding-left:12px;}
+    .pf-ht{font-size:10px;font-weight:800;letter-spacing:.8px;text-transform:uppercase;color:var(--accentlt);padding:4px 10px;background:rgba(196,149,53,.15);border:1px solid rgba(196,149,53,.4);border-radius:5px;white-space:nowrap;}
+    .pf-chip{display:flex;align-items:center;gap:5px;font-size:10px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;color:var(--muted);cursor:pointer;padding:4px 9px;border:1px solid var(--border);border-radius:5px;background:var(--surface2);transition:all .15s;user-select:none;white-space:nowrap;}
+    .pf-chip input{display:none;}
+    .pf-chip.on.pro{border-color:#5b8fd4;color:#5b8fd4;background:rgba(91,143,212,.12);}
+    .pf-chip.on.cred{border-color:#9b7dd4;color:#9b7dd4;background:rgba(155,125,212,.12);}
+    .pf-chip.on.road{border-color:#4ab3a0;color:#4ab3a0;background:rgba(74,179,160,.12);}
+    .pf-chip.on.web{border-color:#d4834b;color:#d4834b;background:rgba(212,131,75,.12);}
+    .tht{background:rgba(196,149,53,.18);color:var(--accentlt);}
+    .tpro{background:rgba(91,143,212,.15);color:#5b8fd4;}
+    .tcred{background:rgba(155,125,212,.15);color:#9b7dd4;}
+    .troad{background:rgba(74,179,160,.15);color:#4ab3a0;}
+    .tweb{background:rgba(212,131,75,.15);color:#d4834b;}
+    @media(max-width:960px){.g21,.g11,.g3{grid-template-columns:1fr;}.container{padding:16px;}.prod-filters{display:none;}}
   </style>
 </head>
 <body>
@@ -114,6 +127,13 @@
   <div class="logo">Tranchi <span>AI</span></div>
     <div class="nav-bar"><a href="/" class="nbtn">Jun</a><a href="/july" class="nbtn">Jul</a><a href="/august" class="nbtn">Aug</a><a href="/september" class="nbtn">Sep</a><a href="/october" class="nbtn">Oct</a><a href="/november" class="nbtn">Nov</a><a href="/overview" class="nbtn">Overview</a></div>
   <div class="hdr-right">
+    <div class="prod-filters">
+      <span class="pf-ht">High Ticket</span>
+      <label class="pf-chip pro" id="pfc-pro"><input type="checkbox" onchange="toggleProduct('tranchi_pro',this.checked)">Tranchi Pro</label>
+      <label class="pf-chip cred" id="pfc-cred"><input type="checkbox" onchange="toggleProduct('tranchi_credits',this.checked)">Credits</label>
+      <label class="pf-chip road" id="pfc-road"><input type="checkbox" onchange="toggleProduct('roadmap',this.checked)">Roadmap</label>
+      <label class="pf-chip web" id="pfc-web"><input type="checkbox" onchange="toggleProduct('webinar',this.checked)">Webinar</label>
+    </div>
     <div class="badge">November 2026 · P&L</div>
     <div class="tog-wrap"><span class="tog-lbl">Owner Draws</span><button class="tog" id="draws-tog" onclick="toggleDraws()"><span class="tog-k"></span></button></div>
     <button id="edit-btn" onclick="toggleEdit()">✏ Edit</button>
@@ -152,7 +172,7 @@
       <div style="font-size:12px;color:var(--muted)" id="txn-sub"></div>
     </div>
     <table>
-      <thead><tr><th>#</th><th>Date</th><th>Client</th><th>Closer</th><th>Processor</th><th style="text-align:right">Amount</th><th class="edit-only" style="width:40px"></th></tr></thead>
+      <thead><tr><th>#</th><th>Date</th><th>Client</th><th>Closer</th><th>Product</th><th>Processor</th><th style="text-align:right">Amount</th><th class="edit-only" style="width:40px"></th></tr></thead>
       <tbody id="txn-body"></tbody>
     </table>
   </div>
@@ -170,6 +190,7 @@
 <script>
 let state={transactions:[],expenses:[]};
 let showDraws=false;
+let activeProducts=new Set(['high_ticket']);
 let charts={};
 let mAction=null,mData={};
 const C={gold:'#c49535',goldlt:'#e8c06b',green:'#5cb87a',red:'#d95f5f',teal:'#4ab3a0',blue:'#5b8fd4',purple:'#9b7dd4',orange:'#d4834b',grid:'#48463e',tick:'#9a9588'};
@@ -188,32 +209,33 @@ async function load(){state=await api('GET','/november/api/data');renderAll();}
 
 function der(){
   const expenses=showDraws?state.expenses:state.expenses.filter(c=>c.label!=='Owner Draws');
-  const gross=state.transactions.reduce((s,t)=>s+t.amount,0);
-  const whop=state.transactions.filter(t=>t.processor==='whop').reduce((s,t)=>s+t.amount,0);
-  const fan=state.transactions.filter(t=>t.processor==='fanbasis').reduce((s,t)=>s+t.amount,0);
+  const txns=state.transactions.filter(t=>activeProducts.has(t.product||'high_ticket'));
+  const gross=txns.reduce((s,t)=>s+t.amount,0);
+  const whop=txns.filter(t=>t.processor==='whop').reduce((s,t)=>s+t.amount,0);
+  const fan=txns.filter(t=>t.processor==='fanbasis').reduce((s,t)=>s+t.amount,0);
   const exp=expenses.reduce((s,c)=>s+c.items.reduce((ss,i)=>ss+i.amount,0),0);
   const net=gross-exp;
   const margin=gross>0?((net/gross)*100).toFixed(2):'0.00';
   const cm={};
-  state.transactions.forEach(t=>{if(!cm[t.closer])cm[t.closer]={total:0,count:0};cm[t.closer].total+=t.amount;cm[t.closer].count++;});
+  txns.forEach(t=>{if(!cm[t.closer])cm[t.closer]={total:0,count:0};cm[t.closer].total+=t.amount;cm[t.closer].count++;});
   const closers=Object.entries(cm).sort((a,b)=>b[1].total-a[1].total);
   const wd={'Nov 1-7':0,'Nov 8-14':0,'Nov 15-21':0,'Nov 22-30':0};
-  state.transactions.forEach(t=>{const d=parseInt(t.date.split('/')[0]);if(d<=7)wd['Nov 1-7']+=t.amount;else if(d<=14)wd['Nov 8-14']+=t.amount;else if(d<=21)wd['Nov 15-21']+=t.amount;else wd['Nov 22-30']+=t.amount;});
+  txns.forEach(t=>{const d=parseInt(t.date.split('/')[0]);if(d<=7)wd['Nov 1-7']+=t.amount;else if(d<=14)wd['Nov 8-14']+=t.amount;else if(d<=21)wd['Nov 15-21']+=t.amount;else wd['Nov 22-30']+=t.amount;});
   const dm={};
-  state.transactions.forEach(t=>{const d=t.date.split('/')[0];dm[d]=(dm[d]||0)+t.amount;});
-  const avg=state.transactions.length>0?Math.round(gross/state.transactions.length):0;
-  return{gross,whop,fan,exp,net,margin,closers,wd,dm,avg,expenses};
+  txns.forEach(t=>{const d=t.date.split('/')[0];dm[d]=(dm[d]||0)+t.amount;});
+  const avg=txns.length>0?Math.round(gross/txns.length):0;
+  return{gross,whop,fan,exp,net,margin,closers,wd,dm,avg,expenses,txns};
 }
 
 function renderAll(){const d=der();rKPI(d);rCharts(d);rLB(d);rPnL(d);rExp(d);rTable();}
 
 function rKPI(d){
   document.getElementById('kpi-grid').innerHTML=`
-    <div class="kpi ka"><div class="klbl">Gross Revenue</div><div class="kval">$${f(d.gross)}</div><div class="ksub">${state.transactions.length} transactions</div></div>
-    <div class="kpi"><div class="klbl">Total Sales</div><div class="kval">${state.transactions.length}</div><div class="ksub">${d.closers.length} closers</div></div>
+    <div class="kpi ka"><div class="klbl">Gross Revenue</div><div class="kval">$${f(d.gross)}</div><div class="ksub">${d.txns.length} transactions</div></div>
+    <div class="kpi"><div class="klbl">Total Sales</div><div class="kval">${d.txns.length}</div><div class="ksub">${d.closers.length} closers</div></div>
     <div class="kpi"><div class="klbl">Avg Deal Size</div><div class="kval">$${f(d.avg)}</div></div>
-    <div class="kpi"><div class="klbl">Whop</div><div class="kval">$${f(d.whop)}</div><div class="ksub">${state.transactions.filter(t=>t.processor==='whop').length} txns</div></div>
-    <div class="kpi"><div class="klbl">Fanbasis</div><div class="kval">$${f(d.fan)}</div><div class="ksub">${state.transactions.filter(t=>t.processor==='fanbasis').length} txns</div></div>
+    <div class="kpi"><div class="klbl">Whop</div><div class="kval">$${f(d.whop)}</div><div class="ksub">${d.txns.filter(t=>t.processor==='whop').length} txns</div></div>
+    <div class="kpi"><div class="klbl">Fanbasis</div><div class="kval">$${f(d.fan)}</div><div class="ksub">${d.txns.filter(t=>t.processor==='fanbasis').length} txns</div></div>
     <div class="kpi kr"><div class="klbl">Total Expenses</div><div class="kval">$${f(d.exp)}</div><div class="ksub">${d.expenses.length} categories</div></div>
     <div class="kpi kg"><div class="klbl">Net Profit</div><div class="kval">$${f(d.net)}</div><div class="ksub">${d.margin}% margin</div></div>
   `;
@@ -256,10 +278,16 @@ function rExp(d){
   }).join('');
 }
 
+const PROD_TAG={high_ticket:'tht',tranchi_pro:'tpro',tranchi_credits:'tcred',roadmap:'troad',webinar:'tweb'};
+const PROD_LBL={high_ticket:'High Ticket',tranchi_pro:'Tranchi Pro',tranchi_credits:'Credits',roadmap:'Roadmap',webinar:'Webinar'};
 function rTable(){
   const em=document.body.classList.contains('em');
-  document.getElementById('txn-sub').textContent=state.transactions.length+' entries · November 2026';
-  document.getElementById('txn-body').innerHTML=state.transactions.map((t,i)=>`<tr><td style="color:var(--muted)">${i+1}</td><td style="color:var(--muted)">${t.date}</td><td style="font-weight:600">${t.name}</td><td style="color:var(--muted)">${t.closer}</td><td><span class="tag ${t.processor==='whop'?'twh':'tfb'}">${t.processor}</span></td><td class="ac" style="text-align:right">$${f(t.amount)}</td><td class="edit-only" style="display:${em?'flex':'none'}"><button class="delbtn" onclick="delTxn('${t.id}')">×</button></td></tr>`).join('');
+  const txns=state.transactions.filter(t=>activeProducts.has(t.product||'high_ticket'));
+  document.getElementById('txn-sub').textContent=txns.length+' entries · November 2026';
+  document.getElementById('txn-body').innerHTML=txns.map((t,i)=>{
+    const prod=t.product||'high_ticket';
+    return`<tr><td style="color:var(--muted)">${i+1}</td><td style="color:var(--muted)">${t.date}</td><td style="font-weight:600">${t.name}</td><td style="color:var(--muted)">${t.closer}</td><td><span class="tag ${PROD_TAG[prod]||'tht'}">${PROD_LBL[prod]||prod}</span></td><td><span class="tag ${t.processor==='whop'?'twh':'tfb'}">${t.processor}</span></td><td class="ac" style="text-align:right">$${f(t.amount)}</td><td class="edit-only" style="display:${em?'flex':'none'}"><button class="delbtn" onclick="delTxn('${t.id}')">×</button></td></tr>`;
+  }).join('');
 }
 
 function toggleEdit(){
@@ -273,6 +301,7 @@ function toggleEdit(){
 }
 
 function toggleDraws(){showDraws=!showDraws;document.getElementById('draws-tog').classList.toggle('on',showDraws);renderAll();}
+function toggleProduct(p,on){if(on)activeProducts.add(p);else activeProducts.delete(p);const map={tranchi_pro:'pfc-pro',tranchi_credits:'pfc-cred',roadmap:'pfc-road',webinar:'pfc-web'};if(map[p])document.getElementById(map[p]).classList.toggle('on',on);renderAll();}
 async function delTxn(id){if(!confirm('Remove this transaction?'))return;await api('DELETE','/november/api/transactions/'+id);await load();}
 async function delCat(id){if(!confirm('Delete this entire expense category?'))return;await api('DELETE','/november/api/expenses/'+id);await load();}
 async function delItem(cid,iid){if(!confirm('Remove this expense item?'))return;await api('DELETE','/november/api/expenses/'+cid+'/items/'+iid);await load();}
@@ -280,7 +309,7 @@ async function delItem(cid,iid){if(!confirm('Remove this expense item?'))return;
 function openModal(type,catId){
   mAction=type;mData={catId};
   const T=document.getElementById('mtitle'),B=document.getElementById('mbody');
-  if(type==='txn'){T.textContent='Add Revenue Transaction';B.innerHTML='<div class="fg"><label>Date (DD/MM)</label><input id="md" placeholder="e.g. 15/11"/></div><div class="fg"><label>Client Name</label><input id="mn" placeholder="Full name"/></div><div class="fg"><label>Closer</label><input id="mc" placeholder="e.g. Josh"/></div><div class="fg"><label>Processor</label><select id="mp"><option value="whop">whop</option><option value="fanbasis">fanbasis</option><option value="other">other</option></select></div><div class="fg"><label>Amount ($)</label><input id="ma" type="number" placeholder="e.g. 3000"/></div>';}
+  if(type==='txn'){T.textContent='Add Revenue Transaction';B.innerHTML='<div class="fg"><label>Date (DD/MM)</label><input id="md" placeholder="e.g. 15/11"/></div><div class="fg"><label>Client Name</label><input id="mn" placeholder="Full name"/></div><div class="fg"><label>Closer</label><input id="mc" placeholder="e.g. Josh"/></div><div class="fg"><label>Product</label><select id="mpr"><option value="high_ticket">High Ticket</option><option value="tranchi_pro">Tranchi Pro</option><option value="tranchi_credits">Tranchi Credits</option><option value="roadmap">Roadmap</option><option value="webinar">Webinar</option></select></div><div class="fg"><label>Processor</label><select id="mp"><option value="whop">whop</option><option value="fanbasis">fanbasis</option><option value="other">other</option></select></div><div class="fg"><label>Amount ($)</label><input id="ma" type="number" placeholder="e.g. 3000"/></div>';}
   else if(type==='item'){const cat=state.expenses.find(e=>e.id===catId);T.textContent='Add Item to "'+( cat?cat.label:'')+'"';B.innerHTML='<div class="fg"><label>Name</label><input id="min" placeholder="e.g. John Smith"/></div><div class="fg"><label>Amount ($)</label><input id="mia" type="number" placeholder="e.g. 500"/></div>';}
   else if(type==='cat'){T.textContent='Add Expense Category';B.innerHTML='<div class="fg"><label>Category Name</label><input id="mcl" placeholder="e.g. Office Rent"/></div>';}
   document.getElementById('overlay').classList.add('open');
@@ -291,7 +320,7 @@ function closeModal(){document.getElementById('overlay').classList.remove('open'
 
 async function submitModal(){
   try{
-    if(mAction==='txn'){const d=document.getElementById('md').value.trim(),n=document.getElementById('mn').value.trim(),c=document.getElementById('mc').value.trim(),p=document.getElementById('mp').value,a=parseFloat(document.getElementById('ma').value);if(!d||!n||!c||isNaN(a))return alert('Fill all fields.');await api('POST','/november/api/transactions',{date:d,name:n,closer:c,processor:p,amount:a});}
+    if(mAction==='txn'){const d=document.getElementById('md').value.trim(),n=document.getElementById('mn').value.trim(),c=document.getElementById('mc').value.trim(),pr=document.getElementById('mpr').value,p=document.getElementById('mp').value,a=parseFloat(document.getElementById('ma').value);if(!d||!n||!c||isNaN(a))return alert('Fill all fields.');await api('POST','/november/api/transactions',{date:d,name:n,closer:c,product:pr,processor:p,amount:a});}
     else if(mAction==='item'){const n=document.getElementById('min').value.trim(),a=parseFloat(document.getElementById('mia').value);if(!n||isNaN(a))return alert('Fill all fields.');await api('POST','/november/api/expenses/'+mData.catId+'/items',{name:n,amount:a});}
     else if(mAction==='cat'){const l=document.getElementById('mcl').value.trim();if(!l)return alert('Enter a name.');await api('POST','/november/api/expenses',{label:l});}
     closeModal();await load();
