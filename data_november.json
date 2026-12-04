@@ -64819,6 +64819,11 @@
       "label": "Software & Tools",
       "items": [
         {
+          "id": "2fcd059c-deea-4940-8de7-a5278803378e",
+          "name": "Roezan",
+          "amount": 7403.34
+        },
+        {
           "id": "53e96b08-d72c-4a14-8658-f7dc38a1de3d",
           "name": "HighLevel",
           "amount": 1807
