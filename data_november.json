@@ -64653,7 +64653,34 @@
           "id": "6966d8de-8d46-43ca-a191-1f80f1ae718d",
           "name": "Enzo (Shoutouts)",
           "amount": 10000
+        }
+      ]
+    },
+    {
+      "id": "a6330cbd-574f-493c-8fa7-30db625d4959",
+      "label": "Owner Draws",
+      "items": [
+        {
+          "id": "fbee2864-2e89-40ab-8014-a5cb2ffb29f9",
+          "name": "Deeb Ghezlan",
+          "amount": 170300
         },
+        {
+          "id": "786447e3-6a31-4f93-90af-63197225cc50",
+          "name": "Marc Munoz",
+          "amount": 161230
+        },
+        {
+          "id": "1c64c554-3403-4510-9d73-a0b11ca7018c",
+          "name": "Yazan Ghezlan",
+          "amount": 161200
+        }
+      ]
+    },
+    {
+      "id": "5f5d17d0-cfc0-4a55-b519-5ffe3ad7013b",
+      "label": "UGC Creators",
+      "items": [
         {
           "id": "0d9dc5bc-c43a-48ba-94a5-0a4dfa24c995",
           "name": "UGC — Max",
@@ -64713,27 +64740,6 @@
           "id": "54f1af19-47c4-4023-8cae-e0823fa7032a",
           "name": "UGC — Deandra",
           "amount": 1846.41
-        }
-      ]
-    },
-    {
-      "id": "a6330cbd-574f-493c-8fa7-30db625d4959",
-      "label": "Owner Draws",
-      "items": [
-        {
-          "id": "fbee2864-2e89-40ab-8014-a5cb2ffb29f9",
-          "name": "Deeb Ghezlan",
-          "amount": 170300
-        },
-        {
-          "id": "786447e3-6a31-4f93-90af-63197225cc50",
-          "name": "Marc Munoz",
-          "amount": 161230
-        },
-        {
-          "id": "1c64c554-3403-4510-9d73-a0b11ca7018c",
-          "name": "Yazan Ghezlan",
-          "amount": 161200
         }
       ]
     }
