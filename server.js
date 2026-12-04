@@ -9,6 +9,7 @@ const DATA_JULY_PATH = path.join(__dirname, 'data_july.json');
 const DATA_AUG_PATH  = path.join(__dirname, 'data_august.json');
 const DATA_SEP_CLOSERS_PATH = path.join(__dirname, 'data_september_closers.json');
 const DATA_OCT_PATH = path.join(__dirname, 'data_october.json');
+const DATA_NOV_PATH = path.join(__dirname, 'data_november.json');
 
 app.use(express.json());
 app.use(express.static(path.join(__dirname, 'public')));
@@ -132,6 +133,63 @@ app.delete('/october/api/expenses/:catId/items/:itemId', (req, res) => {
   if (!cat) return res.status(404).json({ error: 'Not found' });
   cat.items = cat.items.filter(i => i.id !== req.params.itemId);
   fs.writeFileSync(DATA_OCT_PATH, JSON.stringify(raw, null, 2));
+  res.json({ ok: true });
+});
+
+// November P&L dashboard
+app.get('/november', (req, res) => res.sendFile(path.join(__dirname, 'public', 'november.html')));
+
+app.get('/november/api/data', (req, res) => {
+  const d = JSON.parse(fs.readFileSync(DATA_NOV_PATH, 'utf-8'));
+  res.json(d);
+});
+
+app.post('/november/api/transactions', (req, res) => {
+  const raw = JSON.parse(fs.readFileSync(DATA_NOV_PATH, 'utf-8'));
+  const txn = { id: uid(), ...req.body, amount: parseFloat(req.body.amount) };
+  raw.transactions.push(txn);
+  fs.writeFileSync(DATA_NOV_PATH, JSON.stringify(raw, null, 2));
+  res.json(txn);
+});
+
+app.delete('/november/api/transactions/:id', (req, res) => {
+  const raw = JSON.parse(fs.readFileSync(DATA_NOV_PATH, 'utf-8'));
+  raw.transactions = raw.transactions.filter(t => t.id !== req.params.id);
+  fs.writeFileSync(DATA_NOV_PATH, JSON.stringify(raw, null, 2));
+  res.json({ ok: true });
+});
+
+app.post('/november/api/expenses', (req, res) => {
+  const raw = JSON.parse(fs.readFileSync(DATA_NOV_PATH, 'utf-8'));
+  const cat = { id: uid(), label: req.body.label, items: [] };
+  raw.expenses.push(cat);
+  fs.writeFileSync(DATA_NOV_PATH, JSON.stringify(raw, null, 2));
+  res.json(cat);
+});
+
+app.delete('/november/api/expenses/:id', (req, res) => {
+  const raw = JSON.parse(fs.readFileSync(DATA_NOV_PATH, 'utf-8'));
+  raw.expenses = raw.expenses.filter(e => e.id !== req.params.id);
+  fs.writeFileSync(DATA_NOV_PATH, JSON.stringify(raw, null, 2));
+  res.json({ ok: true });
+});
+
+app.post('/november/api/expenses/:catId/items', (req, res) => {
+  const raw = JSON.parse(fs.readFileSync(DATA_NOV_PATH, 'utf-8'));
+  const cat = raw.expenses.find(e => e.id === req.params.catId);
+  if (!cat) return res.status(404).json({ error: 'Not found' });
+  const item = { id: uid(), name: req.body.name, amount: parseFloat(req.body.amount) };
+  cat.items.push(item);
+  fs.writeFileSync(DATA_NOV_PATH, JSON.stringify(raw, null, 2));
+  res.json(item);
+});
+
+app.delete('/november/api/expenses/:catId/items/:itemId', (req, res) => {
+  const raw = JSON.parse(fs.readFileSync(DATA_NOV_PATH, 'utf-8'));
+  const cat = raw.expenses.find(e => e.id === req.params.catId);
+  if (!cat) return res.status(404).json({ error: 'Not found' });
+  cat.items = cat.items.filter(i => i.id !== req.params.itemId);
+  fs.writeFileSync(DATA_NOV_PATH, JSON.stringify(raw, null, 2));
   res.json({ ok: true });
 });
 
