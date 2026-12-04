@@ -325,13 +325,13 @@ function rExp(d){
   const pfCard=`<div class="ec" style="border-color:rgba(217,95,95,.35)"><div class="eclbl">Processing Fees</div><div class="ectot" style="color:${CC[0]}">-$${fd(d.procFees.total)}</div><div class="eitems">${pfItems}</div></div>`;
   const ccItems=d.closerComm.breakdown.map(g=>{
     const bonus=d.bonuses[g.label]||0;
-    const bonusRow=bonus>0?`<div class="erow" style="padding-left:14px"><span class="ename" style="color:var(--muted)">Bonus</span><span class="eamt" style="margin-left:auto;color:var(--muted)">$${fd(bonus)}</span></div>`:'';
-    return`<div class="erow"><span class="ename">${g.label}</span><span class="eamt" style="margin-left:auto">$${fd(g.fee)}</span></div>${bonusRow}`;
+    return`<div class="erow"><span class="ename">${g.label}</span><span class="eamt" style="margin-left:auto">$${fd(g.fee+bonus)}</span></div>`;
   }).join('');
   const ccCard=`<div class="ec" style="border-color:rgba(212,131,75,.35)"><div class="eclbl">Closer Commissions</div><div class="ectot" style="color:${CC[1]}">-$${fd(d.closerComm.total+d.bonusTotal)}</div><div class="eitems">${ccItems}</div></div>`;
   const manualCards=d.expenses.map((cat,ci)=>{
     const tot=cat.items.reduce((s,i)=>s+i.amount,0);
-    const items=cat.items.map(item=>`<div class="erow"><span class="ename">${item.name}</span><span class="eamt">$${fd(item.amount)}</span><button class="delbtn edit-only" style="display:${em?'':'none'}" onclick="delItem('${cat.id}','${item.id}')">×</button></div>`).join('');
+    const sorted=[...cat.items].sort((a,b)=>b.amount-a.amount);
+    const items=sorted.map(item=>`<div class="erow"><span class="ename">${item.name}</span><span class="eamt">$${fd(item.amount)}</span><button class="delbtn edit-only" style="display:${em?'':'none'}" onclick="delItem('${cat.id}','${item.id}')">×</button></div>`).join('');
     return`<div class="ec"><button class="delcat" onclick="delCat('${cat.id}')" style="display:${em?'block':'none'}">Delete</button><div class="eclbl">${cat.label}</div><div class="ectot" style="color:${CC[ci+2]||C.red}">-$${fd(tot)}</div><div class="eitems">${items}</div><button class="addbtn edit-only" style="display:${em?'flex':'none'};margin-top:10px" onclick="openModal('item','${cat.id}')">+ Add Item</button></div>`;
   }).join('');
   el.innerHTML=pfCard+ccCard+manualCards;
