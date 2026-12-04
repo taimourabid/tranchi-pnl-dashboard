@@ -217,7 +217,7 @@ function calcProcFees(txns){
     'fb-clar':   {label:'Fanbasis claritypay',          rate:'20%',         n:0,fee:0},
     'fb-split':  {label:'Fanbasis splitit',             rate:'15%',         n:0,fee:0},
   };
-  txns.forEach(t=>{
+  txns.filter(t=>!t.no_fee).forEach(t=>{
     const m=(t.method||'').toLowerCase(),fb=t.processor==='fanbasis';
     if(m==='claritypay'){const k=fb?'fb-clar':'whop-clar';G[k].n++;G[k].fee+=t.amount*0.20;}
     else if(m==='splitit'){const k=fb?'fb-split':'whop-split';G[k].n++;G[k].fee+=t.amount*0.15;}
@@ -228,6 +228,27 @@ function calcProcFees(txns){
   return{total,breakdown};
 }
 
+const DEFERRED=['claritypay','splitit','paypal_later','paypal_pay_later'];
+function getCommRate(dateStr){
+  const day=parseInt(dateStr.split('/')[0]);
+  if(day>=16&&day<=22)return 0.12;
+  const dow=new Date(2026,10,day).getDay();
+  return(dow===0||dow===6)?0.12:0.10;
+}
+function calcCloserComm(txns){
+  const bc={};
+  txns.forEach(t=>{
+    if(!t.closer||!t.closer.trim())return;
+    const base=DEFERRED.includes((t.method||'').toLowerCase())?t.amount*0.8:t.amount;
+    const comm=base*getCommRate(t.date);
+    if(!bc[t.closer])bc[t.closer]={n:0,fee:0};
+    bc[t.closer].n++;bc[t.closer].fee+=comm;
+  });
+  const breakdown=Object.entries(bc).map(([name,v])=>({label:name,n:v.n,fee:v.fee})).sort((a,b)=>b.fee-a.fee);
+  const total=breakdown.reduce((s,b)=>s+b.fee,0);
+  return{total,breakdown};
+}
+
 function der(){
   const expenses=showDraws?state.expenses:state.expenses.filter(c=>c.label!=='Owner Draws');
   const txns=state.transactions.filter(t=>activeProducts.has(t.product||'high_ticket'));
@@ -235,8 +256,9 @@ function der(){
   const whop=txns.filter(t=>t.processor==='whop').reduce((s,t)=>s+t.amount,0);
   const fan=txns.filter(t=>t.processor==='fanbasis').reduce((s,t)=>s+t.amount,0);
   const procFees=calcProcFees(txns);
+  const closerComm=calcCloserComm(txns);
   const manualExp=expenses.reduce((s,c)=>s+c.items.reduce((ss,i)=>ss+i.amount,0),0);
-  const exp=manualExp+procFees.total;
+  const exp=manualExp+procFees.total+closerComm.total;
   const net=gross-exp;
   const margin=gross>0?((net/gross)*100).toFixed(2):'0.00';
   const cm={};
@@ -247,7 +269,7 @@ function der(){
   const dm={};
   txns.forEach(t=>{const d=t.date.split('/')[0];dm[d]=(dm[d]||0)+t.amount;});
   const avg=txns.length>0?Math.round(gross/txns.length):0;
-  return{gross,whop,fan,exp,net,margin,closers,wd,dm,avg,expenses,txns,procFees};
+  return{gross,whop,fan,exp,net,margin,closers,wd,dm,avg,expenses,txns,procFees,closerComm};
 }
 
 function renderAll(){const d=der();rKPI(d);rCharts(d);rLB(d);rPnL(d);rExp(d);rTable();}
@@ -272,8 +294,8 @@ function rCharts(d){
   charts.c=new Chart(document.getElementById('cChart'),{type:'bar',data:{labels:d.closers.map(([n])=>n),datasets:[{data:d.closers.map(([,v])=>v.total),backgroundColor:LC,borderRadius:6}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{x:{grid:gr,ticks:tk},y:{grid:gr,ticks:{...tk,...yf}}}}});
   const dd=Object.keys(d.dm).sort((a,b)=>parseInt(a)-parseInt(b));
   charts.d=new Chart(document.getElementById('dChart'),{type:'bar',data:{labels:dd.map(x=>'Nov '+parseInt(x)),datasets:[{data:dd.map(x=>d.dm[x]),backgroundColor:C.teal,borderRadius:5}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>' $'+c.raw.toLocaleString()}}},scales:{x:{grid:{display:false},ticks:{...tk,font:{size:11}}},y:{grid:gr,ticks:{...tk,...yf}}}}});
-  const eLabels=['Processing Fees',...d.expenses.map(c=>c.label)];
-  const eAmts=[d.procFees.total,...d.expenses.map(c=>c.items.reduce((s,i)=>s+i.amount,0))];
+  const eLabels=['Processing Fees','Closer Commissions',...d.expenses.map(c=>c.label)];
+  const eAmts=[d.procFees.total,d.closerComm.total,...d.expenses.map(c=>c.items.reduce((s,i)=>s+i.amount,0))];
   charts.e=new Chart(document.getElementById('eChart'),{type:'doughnut',data:{labels:eLabels,datasets:[{data:eAmts,backgroundColor:CC,borderWidth:0,hoverOffset:6}]},options:{responsive:true,maintainAspectRatio:false,cutout:'58%',plugins:{legend:{position:'bottom',labels:{color:C.tick,padding:9,font:{size:11},boxWidth:11}},tooltip:{callbacks:{label:c=>' $'+c.raw.toLocaleString()}}}}});
 }
 
@@ -285,7 +307,8 @@ function rLB(d){
 
 function rPnL(d){
   const procRow=`<div class="pi"><span>Processing Fees</span><span class="neg">-$${f(d.procFees.total)}</span></div>`;
-  const rows=procRow+state.expenses.map(c=>{const t=c.items.reduce((s,i)=>s+i.amount,0);return`<div class="pi"><span>${c.label}</span><span class="neg">-$${f(t)}</span></div>`;}).join('');
+  const commRow=`<div class="pi"><span>Closer Commissions</span><span class="neg">-$${f(d.closerComm.total)}</span></div>`;
+  const rows=procRow+commRow+state.expenses.map(c=>{const t=c.items.reduce((s,i)=>s+i.amount,0);return`<div class="pi"><span>${c.label}</span><span class="neg">-$${f(t)}</span></div>`;}).join('');
   document.getElementById('pnl-grid').innerHTML=`
     <div class="pnl-sec"><div class="slabel" style="margin-bottom:10px">Revenue</div><div class="pi"><span>Whop</span><span class="pos">$${f(d.whop)}</span></div><div class="pi"><span>Fanbasis</span><span class="pos">$${f(d.fan)}</span></div><div class="pi tot"><span>Gross Revenue</span><span class="pos">$${f(d.gross)}</span></div></div>
     <div class="pnl-sec"><div class="slabel" style="margin-bottom:10px">Expenses</div>${rows}<div class="pi tot"><span>Total Expenses</span><span class="neg">-$${f(d.exp)}</span></div></div>
@@ -298,12 +321,14 @@ function rExp(d){
   const em=document.body.classList.contains('em');
   const pfItems=d.procFees.breakdown.map(g=>`<div class="erow"><span class="ename">${g.label}</span><span style="color:var(--muted);font-size:10px;margin-left:4px">${g.n} txns · ${g.rate}</span><span class="eamt" style="margin-left:auto">$${fd(g.fee)}</span></div>`).join('');
   const pfCard=`<div class="ec" style="border-color:rgba(217,95,95,.35)"><div class="eclbl">Processing Fees</div><div class="ectot" style="color:${CC[0]}">-$${fd(d.procFees.total)}</div><div class="eitems">${pfItems}</div></div>`;
+  const ccItems=d.closerComm.breakdown.map(g=>`<div class="erow"><span class="ename">${g.label}</span><span style="color:var(--muted);font-size:10px;margin-left:4px">${g.n} txns</span><span class="eamt" style="margin-left:auto">$${fd(g.fee)}</span></div>`).join('');
+  const ccCard=`<div class="ec" style="border-color:rgba(212,131,75,.35)"><div class="eclbl">Closer Commissions</div><div class="ectot" style="color:${CC[1]}">-$${fd(d.closerComm.total)}</div><div class="eitems">${ccItems}</div></div>`;
   const manualCards=d.expenses.map((cat,ci)=>{
     const tot=cat.items.reduce((s,i)=>s+i.amount,0);
     const items=cat.items.map(item=>`<div class="erow"><span class="ename">${item.name}</span><span class="eamt">$${fd(item.amount)}</span><button class="delbtn edit-only" style="display:${em?'':'none'}" onclick="delItem('${cat.id}','${item.id}')">×</button></div>`).join('');
-    return`<div class="ec"><button class="delcat" onclick="delCat('${cat.id}')" style="display:${em?'block':'none'}">Delete</button><div class="eclbl">${cat.label}</div><div class="ectot" style="color:${CC[ci+1]||C.red}">-$${fd(tot)}</div><div class="eitems">${items}</div><button class="addbtn edit-only" style="display:${em?'flex':'none'};margin-top:10px" onclick="openModal('item','${cat.id}')">+ Add Item</button></div>`;
+    return`<div class="ec"><button class="delcat" onclick="delCat('${cat.id}')" style="display:${em?'block':'none'}">Delete</button><div class="eclbl">${cat.label}</div><div class="ectot" style="color:${CC[ci+2]||C.red}">-$${fd(tot)}</div><div class="eitems">${items}</div><button class="addbtn edit-only" style="display:${em?'flex':'none'};margin-top:10px" onclick="openModal('item','${cat.id}')">+ Add Item</button></div>`;
   }).join('');
-  el.innerHTML=pfCard+manualCards;
+  el.innerHTML=pfCard+ccCard+manualCards;
 }
 
 const PROD_TAG={high_ticket:'tht',tranchi_pro:'tpro',tranchi_credits:'tcred',roadmap:'troad',webinar:'tweb'};
