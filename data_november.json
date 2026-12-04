@@ -64489,6 +64489,17 @@
       "method": "card",
       "product": "tranchi_pro",
       "amount": 97
+    },
+    {
+      "id": "1d35db4a-539f-43cb-a5ca-59e0712665ca",
+      "date": "03/11",
+      "name": "Josh Todich",
+      "closer": "Caden",
+      "processor": "whop",
+      "method": "international_bank_wire",
+      "product": "high_ticket",
+      "amount": 5000,
+      "no_fee": true
     }
   ],
   "expenses": []
