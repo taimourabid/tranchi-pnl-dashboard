@@ -208,12 +208,12 @@ async function api(m,p,b){
 async function load(){state=await api('GET','/november/api/data');renderAll();}
 
 function calcProcFees(txns){
-  const STD=['card','us_bank_account','paypal'];
+  const STD=['card','us_bank_account','paypal','cashapp','crypto','international_bank_wire'];
   const G={
-    'whop-std':  {label:'Whop card / bank / PayPal',    rate:'2.7%',        n:0,fee:0},
+    'whop-std':  {label:'Whop card / bank / PayPal / CashApp / crypto / wire',    rate:'2.7%',        n:0,fee:0},
     'whop-clar': {label:'Whop claritypay',              rate:'20%',         n:0,fee:0},
     'whop-split':{label:'Whop splitit',                 rate:'15%',         n:0,fee:0},
-    'fb-std':    {label:'Fanbasis card / bank / PayPal',rate:'2.7% + 30¢', n:0,fee:0},
+    'fb-std':    {label:'Fanbasis card / bank / PayPal / CashApp / crypto / wire',rate:'2.7% + 30¢', n:0,fee:0},
     'fb-clar':   {label:'Fanbasis claritypay',          rate:'20%',         n:0,fee:0},
     'fb-split':  {label:'Fanbasis splitit',             rate:'15%',         n:0,fee:0},
   };
